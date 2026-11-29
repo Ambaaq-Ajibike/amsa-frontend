@@ -35,6 +35,7 @@ export default function SignIn() {
         <span className="text-xl font-semibold">AMSA Nigeria</span>
       </div>
 
+      
       {/* Form card */}
       <div className="mx-auto w-full sm:w-[500px]">
         <Card>
