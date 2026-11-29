@@ -30,7 +30,7 @@ type UserAuthFormProps = HTMLAttributes<HTMLFormElement> & {
 
 const formSchema = z.object({
   memberNo: z.string().min(1, { message: "Please enter your email address" }),
-  password: z.string().min(1, { message: "Please enter your password" }),
+  // password: z.string().min(1, { message: "Please enter your password" }),
 })
 
 // API call
