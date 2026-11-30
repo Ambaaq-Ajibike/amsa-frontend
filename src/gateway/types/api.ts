@@ -16,7 +16,7 @@ export interface PaginatedResponse<T> {
 // Auth Types
 export interface TokenRequest {
   memberNo: string
-  password: string
+  password?: string
 }
 
 export interface TokenResponse {

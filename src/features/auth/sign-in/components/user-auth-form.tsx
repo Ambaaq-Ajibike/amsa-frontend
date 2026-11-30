@@ -29,13 +29,15 @@ type UserAuthFormProps = HTMLAttributes<HTMLFormElement> & {
 }
 
 const formSchema = z.object({
-  memberNo: z.string().min(1, { message: "Please enter your email address" }),
-  // password: z.string().min(1, { message: "Please enter your password" }),
+  memberNo: z.string().min(1, { message: "Please enter your member number" }),
+  password: z.string().optional(),
 })
 
 // API call
 async function login(data: z.infer<typeof formSchema>) {
-  return authService.login(data)
+  // Only send the password when one was entered
+  const { memberNo, password } = data
+  return authService.login(password ? { memberNo, password } : { memberNo })
 }
 
 export function UserAuthForm({ className, onSuccess, ...props }: UserAuthFormProps) {
